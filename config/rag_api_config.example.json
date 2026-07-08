@@ -1,0 +1,16 @@
+{
+  "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+  "endpoint": "/chat/completions",
+  "api_key_env": "DASHSCOPE_API_KEY",
+  "model": "qwen3.7-max",
+  "service_model": "qwen-turbo",
+  "rerank_model": "qwen-turbo",
+  "router_model": "qwen-turbo",
+  "router_training_path": "config/router_a_training_questions.csv",
+  "timeout": 120,
+  "router_timeout": 4,
+  "service_timeout": 8,
+  "stream": false,
+  "temperature": 0,
+  "max_tokens": 2048
+}
