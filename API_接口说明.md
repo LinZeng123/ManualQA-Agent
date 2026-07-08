@@ -134,8 +134,8 @@ token 来自服务端 `config.api_token` 或环境变量 `KAFU_API_TOKEN`。缺�
 ## 七、快速自测（curl）
 
 ```bash
-curl -X POST http://127.0.0.1:8000/chat \
+curl -X POST http://127/chat \
   -H "Content-Type: application/json" \
-  -H "Authorization: Bearer kafu_sk_20260304" \
+  -H "Authorization: Authorization: Bearer your_token_here" \
   -d '{"question":"如何清洁空气净化器的滤网？"}'
 ```

@@ -6,7 +6,9 @@
 - **B. 检索 + 作答运行管线**：基于统一索引做检索（BM25 + 路由），再由大模型作答并回填配图标记，产出提交文件。
 
 > 本次提交的最终结果文件：`提交案例/submission_real_last_service_picid_standard_oneline.csv`。
-> 已构建好的索引 `processed/pilot_cleaning_v2/_unified_index/unified_index.jsonl` 已随包附带，**可直接运行 B 部分复现提交，无需重建知识库**。
+> 已构建好的索引 注意：本仓库默认不包含知识库原文、图片、processed 生成索引和本地配置文件。
+  运行前请自行准备 processed/pilot_cleaning_v2/_unified_index/unified_index.jsonl，
+  或按构建脚本重新生成。。
 
 ---
 
@@ -98,21 +100,13 @@ python scripts/answer.py --image 某张图.png --question "这个遥控器怎么
 
 ```bash
 # 启动(在 源码/ 下)；token 取自 config.api_token 或环境变量 KAFU_API_TOKEN
-python scripts/chat_server.py --serve --host 0.0.0.0 --port 8000
+python scripts/chat_server.py --serve 
 
 # 调用
-curl -X POST http://127.0.0.1:8000/chat -H "Content-Type: application/json" \
-  -H "Authorization: Bearer kafu_sk_20260304" \
+curl -X \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer your_token_here" \
   -d '{"question":"如何清洁空气净化器的滤网？"}'
-```
-
-**完整接口说明见 [`API_接口说明.md`](API_接口说明.md)**（请求/响应字段、认证、错误码、多模态与多轮示例）。
-
----
-
-## 目录结构
-
-```
 源码/
 ├─ scripts/
 │  ├─ chat_api.py / build_submission.py        # B: 检索+作答运行管线
